@@ -69,6 +69,12 @@ export default async function Home() {
         <TransactionList transactions={transactions} />
       </section>
 
+      <div className="w-full flex justify-center pb-24 sm:pb-32">
+        <p className="text-xs sm:text-sm font-semibold tracking-widest text-muted/40 uppercase">
+          BY SYAA
+        </p>
+      </div>
+
       <MagicBar />
     </div>
   );
