@@ -4,6 +4,7 @@ import { BalanceChart, ExpenseChart } from "@/components/Charts";
 import { TransactionList } from "@/components/TransactionList";
 import { getTransactions } from "@/lib/data";
 import { formatIDR } from "@/lib/utils";
+import { Calendar } from "lucide-react";
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -17,8 +18,22 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col gap-10 w-full relative">
-      <header className="pt-2 pb-4">
-        <h1 className="text-3xl font-bold tracking-tight">Dompetku</h1>
+      {/* Header */}
+      <header className="mb-8 px-2 flex justify-between items-center sm:items-end">
+        <div className="flex items-center gap-3 sm:gap-4">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden shadow-sm border-2 border-white/50 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-800 flex-shrink-0">
+            {/* Logo Image */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="Logo App" className="w-full h-full object-cover" />
+          </div>
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">Dompetku</h1>
+            <p className="text-muted text-sm sm:text-base mt-1 font-medium">Buku Kas Pribadi</p>
+          </div>
+        </div>
+        <div className="hidden sm:flex bg-zinc-100/50 dark:bg-zinc-800/50 rounded-full p-2.5 hover:bg-zinc-200/50 dark:hover:bg-zinc-700/50 transition-colors cursor-pointer self-start sm:self-auto mt-1 sm:mt-0">
+          <Calendar size={20} className="text-muted-foreground" strokeWidth={2.5} />
+        </div>
       </header>
 
       {/* Metric Cards Section (Wallet View) */}
